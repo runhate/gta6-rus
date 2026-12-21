@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://runhate.github.io/gta6-rus/sitemap.xml
