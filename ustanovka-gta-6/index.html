@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Как установить русскую озвучку GTA 6 на VODKA и LMB 0.8.1 — инструкция | Coolspace</title>
+  <meta name="description" content="Пошаговая инструкция по установке русской озвучки GTA 6 на эмуляторы VODKA 0.9.0 и LarpMoreBetter (LMB 0.8.1). Экономный режим +0 ГБ на SSD, стандартный режим и удаление без перекачки игры.">
+  <meta name="keywords" content="как установить озвучку gta 6, русская озвучка vodka, русская озвучка lmb 0.8.1, установка модов gta 6, экономный режим озвучки">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){
+          m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+      })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=115419963', 'ym');
+      ym(115419963, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/115419963" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
+  <link rel="canonical" href="https://coolspace-dub.ru/ustanovka-gta-6/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+  <style>
+    :root { --bg:#070b14; --surface:#0f172a; --surface-2:#162038; --border:rgba(148,163,184,.16); --text:#f1f5f9; --muted:#94a3b8; --accent:#22c55e; --cyan:#38bdf8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 20px 72px; }
+    header { display:flex; justify-content:space-between; align-items:center; padding-bottom:22px; border-bottom:1px solid var(--border); flex-wrap:wrap; gap:12px; }
+    .logo { font-weight:800; font-size:1.15rem; display:flex; align-items:center; gap:10px; }
+    .badge { font-size:.75rem; font-weight:700; padding:4px 10px; border-radius:999px; background:rgba(34,197,94,.15); color:var(--accent); border:1px solid rgba(34,197,94,.35); }
+    nav { display:flex; gap:14px; flex-wrap:wrap; font-size:.9rem; }
+    nav a { color:var(--muted); text-decoration:none; }
+    nav a.active { color:#fff; font-weight:700; }
+    .btn { display:inline-flex; align-items:center; gap:8px; padding:12px 20px; border-radius:12px; font-weight:700; text-decoration:none; }
+    .btn-primary { background:linear-gradient(135deg,#22c55e,#16a34a); color:#04130a; }
+    .btn-secondary { background:var(--surface-2); color:var(--text); border:1px solid var(--border); }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.15; margin:34px 0 14px; }
+    .lead { color:var(--muted); font-size:1.06rem; margin-bottom:26px; }
+    .box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:20px 22px; margin-bottom:18px; }
+    .box h2 { font-size:1.2rem; margin-bottom:10px; color:#fff; }
+    .box p, .box li { color:#cbd5e1; font-size:.96rem; }
+    .box ol, .box ul { padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+    code { background:var(--surface-2); padding:2px 6px; border-radius:6px; font-size:.9em; color:#7dd3fc; }
+    footer { margin-top:52px; padding-top:22px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; color:var(--muted); font-size:.88rem; }
+    footer a { color:var(--cyan); text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo"><span>COOLSPACE</span><span class="badge">Гайд</span></div>
+      <nav>
+        <a href="/">Главная</a>
+        <a href="/russkaya-ozvuchka-gta-6/">Озвучка и примеры</a>
+        <a href="/ustanovka-gta-6/" class="active">Установка</a>
+        <a href="/oshibki-ozvuchki-gta-6/">Ошибки</a>
+        <a href="/ozvuchka-syuzheta-gta-6/" style="color:#38bdf8;font-weight:700;">Сюжетка v1.6.0</a>
+      </nav>
+      <a class="btn btn-primary" style="padding:9px 16px;font-size:.9rem;" href="https://boosty.to/coolspace" target="_blank" rel="noopener">Boosty →</a>
+    </header>
+
+    <h1>Как установить русскую озвучку GTA 6 на VODKA и LMB 0.8.1</h1>
+    <p class="lead">
+      Я не хочу, чтобы ради установки русской озвучки человеку приходилось расширять жилплощадь своего системного блока. Поэтому в установщике есть и экономный режим <strong>+0 ГБ</strong>, и классический режим через папку модов.
+    </p>
+
+    <div class="box">
+      <h2>Пошаговая установка (единый установщик v1.5.1)</h2>
+      <ol>
+        <li>Полностью закрой игру, торрент-клиент и эмулятор <code>VODKA</code> или <code>LMB</code>.</li>
+        <li>Скачай обе части архива (для полной версии положи <code>GTA6_RuPack_v1.5.1_Radio_Part2.zip</code> / <code>.pak</code> в ту же папку рядом с <code>Setup.exe</code>) или один файл бесплатной демки.</li>
+        <li>Запусти <code>GTA6_RuPack_Setup_v1.5.1.exe</code> и проверь в окне пути к папке <code>Game</code> и папке эмулятора (<code>VODKA</code> или <code>LarpMoreBetter</code>).</li>
+        <li>Отметь нужные модули (доступно 8 раздельных галочек — можно отключить тяжёлый <code>story000</code> ТВ на ~24 ГБ, если мало места).</li>
+        <li>Посмотри на блок «Проверка системы»: если там нет красного предупреждения про диск <code>G:</code>/<code>T:</code>, нажми <strong>Установить</strong> и дождись завершения.</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h2>Какой режим выбрать: экономный или стандартный</h2>
+      <ul>
+        <li><strong>Экономный режим (+0 ГБ на SSD):</strong> патчит архивы прямо в папке <code>Game</code>, проверяя каждый файл перед заменой. Лишние гигабайты на диске не тратятся, подходит если места впритык или папка лежит на диске <code>G:</code>.</li>
+        <li><strong>Стандартный режим (снять галочку экономного режима):</strong> складывает копии архивов в <code>VODKA\mods\rpf\</code> или <code>LMB\mods\rpf\</code>, а оригинальные файлы игры не трогает вообще. Если ставишь нашу озвучку поверх другой сюжетной озвучки на VODKA 0.9.0 — лучше ставить именно в стандартном режиме.</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h2>Как удалить озвучку без перекачки игры</h2>
+      <p>Если ставил в стандартном режиме — просто сними галочку модов в лаунчере или удали папку с модом внутри <code>mods\</code>. Если ставил в экономном режиме — нажми кнопку отката/восстановления бэкапов либо перехэшируй папку <code>Game</code> в торрент-клиенте (сейвы не задеваются).</p>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px;">
+      <a class="btn btn-primary" href="https://boosty.to/coolspace/posts/ff635d4f-4b8e-415b-8f31-1cd33275bf24" target="_blank" rel="noopener">🎧 Скачать бесплатную демку</a>
+      <a class="btn btn-secondary" href="/oshibki-ozvuchki-gta-6/">Если что-то не запустилось → Разбор ошибок</a>
+    </div>
+
+    <footer>
+      <div>© 2026 Coolspace — Русская озвучка GTA VI</div>
+      <div><a href="/">Главная</a> · <a href="/russkaya-ozvuchka-gta-6/">Озвучка и примеры</a> · <a href="/oshibki-ozvuchki-gta-6/">Ошибки</a> · <a href="/ozvuchka-syuzheta-gta-6/">Сюжетка</a></div>
+    </footer>
+  </div>
+</body>
+</html>
