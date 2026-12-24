@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>GTA VI — Новые 50 треков (51-100, авто-конвейер)</title>
+<style>
+  :root{--bg:#0d1017;--card:#171c26;--acc:#ff4e78;--acc2:#49c6ff;--txt:#f2f5f9;--mut:#9aa4b5}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--txt);padding-bottom:110px}
+  header{position:sticky;top:0;z-index:20;background:rgba(13,16,23,.95);backdrop-filter:blur(10px);border-bottom:1px solid #252c3b;padding:12px 14px}
+  h1{margin:0 0 8px;font-size:17px;font-weight:700}
+  .top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{border:0;border-radius:10px;padding:9px 13px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  .btn-play{background:var(--acc);color:#fff}
+  .filters{display:flex;gap:6px;margin-top:8px;overflow-x:auto;padding-bottom:2px}
+  .chip{background:#1d2330;color:var(--mut);border:1px solid #2b3345;border-radius:999px;padding:5px 11px;font-size:12px;white-space:nowrap;cursor:pointer}
+  .chip.active{background:var(--acc2);color:#091018;border-color:var(--acc2);font-weight:700}
+  .list{padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+  .card{background:var(--card);border:1px solid #252d3d;border-radius:12px;padding:11px 12px;cursor:pointer;transition:.15s}
+  .card.active{border-color:var(--acc);background:#1f1926}
+  .row1{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px}
+  .title{font-size:14px;font-weight:700}
+  .badge{font-size:11px;padding:2px 7px;border-radius:6px;font-weight:700}
+  .b-base{background:#1c3144;color:#6ecbff}
+  .b-lora{background:#3e1d2a;color:#ff84a3}
+  .en{font-size:12px;color:var(--mut);margin-bottom:4px;line-height:1.35}
+  .ru{font-size:13.5px;color:#fff;line-height:1.4}
+  .player-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#131722;border-top:1px solid #2b3345;padding:10px 14px 14px}
+  .now{font-size:12.5px;font-weight:600;margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#ffd0dc}
+  .p-ctrl{display:flex;align-items:center;gap:8px}
+  audio{width:100%;height:38px}
+  .navbtn{background:#242b3a;color:#fff;border:0;border-radius:8px;padding:8px 11px;font-size:14px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>GTA VI — Новые 50 треков (51-100, авто-конвейер)</h1>
+  <div class="top-actions">
+    <button class="btn btn-play" id="playAllBtn">▶ Играть всё подряд</button>
+  </div>
+  <div class="filters" id="filters">
+    <button class="chip active" data-f="all">Все (50)</button>
+    <button class="chip" data-f="prol">Пролог диалоги (51-78)</button>
+    <button class="chip" data-f="lora">Эмоции/Крики LoRA 400</button>
+    <button class="chip" data-f="story">Джейсон и Люсия (95-100)</button>
+  </div>
+</header>
+<div class="list" id="list"></div>
+<div class="player-bar">
+  <div class="now" id="nowPlaying">Нажми на любой трек или «Играть всё подряд»</div>
+  <div class="p-ctrl">
+    <button class="navbtn" id="prevBtn">⏮</button>
+    <audio id="aud" controls playsinline preload="auto"></audio>
+    <button class="navbtn" id="nextBtn">⏭</button>
+  </div>
+</div>
+<script>
+const TRACKS = [{"num": "051", "slug": "prol_guard_caminos_move", "part": "p100_1.mp3", "start": 0.0, "end": 4.377, "lora": false, "gender": "male", "mos": 3.21, "en": "Alright, Caminos. Let's move.", "ru": "Ну всё Каминос, вперёд."}, {"num": "052", "slug": "prol_guard_ass_over_18", "part": "p100_1.mp3", "start": 4.977, "end": 11.715, "lora": true, "gender": "male", "mos": 2.1, "en": "'Ey! Caminos. Get your ass over here.", "ru": "Эй! Каминос! А ну иди сюда блядь!"}, {"num": "053", "slug": "prol_guard_dont_fuck_18", "part": "p100_1.mp3", "start": 12.315, "end": 17.164, "lora": false, "gender": "male", "mos": 1.34, "en": "Don't fuck around with me, Caminos. Let's move.", "ru": "Хватит выёбываться Каминос, шевелись!"}, {"num": "054", "slug": "prol_guard_proceed_wilson", "part": "p100_1.mp3", "start": 17.764, "end": 24.948, "lora": false, "gender": "male", "mos": 2.29, "en": "Proceed to C.O. Wilson. I don't wanna tell you again.", "ru": "Иди к начальнику Уилсону! Я повторять не буду."}, {"num": "055", "slug": "prol_guard_nervous", "part": "p100_1.mp3", "start": 25.548, "end": 30.789, "lora": false, "gender": "male", "mos": 1.58, "en": "You nervous or something? Move your feet.", "ru": "Занервничала что ли? Пошевеливайся."}, {"num": "056", "slug": "prol_guard_tell_you", "part": "p100_1.mp3", "start": 31.389, "end": 35.809, "lora": false, "gender": "male", "mos": 2.11, "en": "I'mma tell you, but quit holding up the show.", "ru": "Я всё расскажу только хорош тормозить."}, {"num": "057", "slug": "prol_wilson_no_humor", "part": "p100_1.mp3", "start": 36.409, "end": 43.64, "lora": false, "gender": "male", "mos": 3.13, "en": "And uh, heard they don't got too much of a sense of humor over there at County, so...", "ru": "И ещё говорят у них в округе с чувством юмора туго."}, {"num": "058", "slug": "prol_wilson_gates_who", "part": "p100_1.mp3", "start": 44.24, "end": 50.267, "lora": false, "gender": "male", "mos": 2.73, "en": "Somebody named \"Gates.\" I don't know anything about her...", "ru": "Какая-то Гейтс. Я про неё ничего не знаю."}, {"num": "059", "slug": "prol_wilson_stef_transfer", "part": "p100_1.mp3", "start": 50.867, "end": 56.427, "lora": false, "gender": "male", "mos": 2.6, "en": "Stefanie Gates. Transferred over from county.", "ru": "Стефани Гейтс. Её перевели из окружной тюрьмы."}, {"num": "060", "slug": "prol_inmate_where_wilson", "part": "p100_1.mp3", "start": 57.027, "end": 64.33, "lora": true, "gender": "female", "mos": 2.6, "en": "Wilson! Where you been at? I've been waiting.", "ru": "Уилсон! Где тебя носило? Я так ждала."}, {"num": "061", "slug": "prol_inmate_crowded", "part": "p100_2.mp3", "start": 0.0, "end": 3.91, "lora": false, "gender": "female", "mos": 2.7, "en": "It's getting crowded in here...", "ru": "Тут становится тесновато."}, {"num": "062", "slug": "prol_inmate_shu_packed", "part": "p100_2.mp3", "start": 4.51, "end": 10.845, "lora": false, "gender": "female", "mos": 2.37, "en": "Mm-hmm. Heard they packed out the SHU.", "ru": "Угу. Говорят изолятор забит полностью."}, {"num": "063", "slug": "prol_inmate_cute_denese", "part": "p100_2.mp3", "start": 11.445, "end": 18.637, "lora": false, "gender": "female", "mos": 2.56, "en": "Who you trying to look cute for, huh? I know it ain't Denese.", "ru": "Ты для кого прихорашиваешься а? Не для Дениз ли?"}, {"num": "064", "slug": "prol_inmate_charging", "part": "p100_2.mp3", "start": 19.237, "end": 25.318, "lora": false, "gender": "female", "mos": 2.66, "en": "Damn, you're nice at that. What you charging?", "ru": "Чёрт круто выходит. А сколько берёшь?"}, {"num": "065", "slug": "prol_inmate_depends", "part": "p100_2.mp3", "start": 25.918, "end": 32.74, "lora": false, "gender": "female", "mos": 2.92, "en": "Depends, we'll talk about it. Hit me up later.", "ru": "Смотря за что. Приходи попозже обсудим."}, {"num": "066", "slug": "prol_inmate_wrong_head_18", "part": "p100_2.mp3", "start": 33.34, "end": 37.63, "lora": false, "gender": "female", "mos": 1.33, "en": "What the fuck's wrong with my head?", "ru": "А что блядь с моей головой не так?"}, {"num": "067", "slug": "prol_inmate_charlie_tv", "part": "p100_2.mp3", "start": 38.23, "end": 42.342, "lora": false, "gender": "female", "mos": 2.51, "en": "'Ey, Charlie. You like this shit?", "ru": "Эй Чарли! Ты тоже эту херню смотришь?"}, {"num": "068", "slug": "prol_inmate_cant_see_tv", "part": "p100_2.mp3", "start": 42.942, "end": 48.095, "lora": true, "gender": "female", "mos": 2.56, "en": "Hey! I can't see the fuckin' TV.", "ru": "Эй! Мне телик ни хера не видно!"}, {"num": "069", "slug": "prol_inmate_chill_mag", "part": "p100_2.mp3", "start": 48.695, "end": 55.036, "lora": false, "gender": "female", "mos": 1.5, "en": "It's just a magazine, girl. Chill.", "ru": "Подруга это ж просто журнал. Остынь."}, {"num": "070", "slug": "prol_inmate_stay_out_18", "part": "p100_2.mp3", "start": 55.636, "end": 60.093, "lora": false, "gender": "female", "mos": 1.52, "en": "Stay the fuck out of it, Lucia.", "ru": "Не лезь на хер в это дело Лусия!"}, {"num": "071", "slug": "prol_inmate_pissing_off_18", "part": "p100_3.mp3", "start": 0.0, "end": 4.607, "lora": false, "gender": "female", "mos": 2.68, "en": "She's pissin' me the fuck off.", "ru": "Да бесит она меня на хер!"}, {"num": "072", "slug": "prol_inmate_poetry_18", "part": "p100_3.mp3", "start": 5.207, "end": 11.893, "lora": false, "gender": "female", "mos": 1.4, "en": "Poetry takes time, bitch.", "ru": "У меня тут сука поэзия! Ха-ха!"}, {"num": "073", "slug": "prol_inmate_braid_mess", "part": "p100_3.mp3", "start": 12.493, "end": 20.877, "lora": false, "gender": "female", "mos": 3.32, "en": "Shit. I'm gonna stop and get out of your hair out if you keep movin'.", "ru": "Чёрт! Если не перестанешь ёрзать я тебе волосы всё выдеру!"}, {"num": "074", "slug": "prol_inmate_braid_girl", "part": "p100_3.mp3", "start": 21.477, "end": 32.489, "lora": false, "gender": "female", "mos": 1.44, "en": "Girl, c'mon, you messing me up here. I'm trying to grip this thin-ass white girl hair.", "ru": "Девчуля хватит ты меня сбиваешь! Я тут тонкие косички плету!"}, {"num": "075", "slug": "prol_inmate_suck_dick_18", "part": "p100_3.mp3", "start": 33.089, "end": 40.213, "lora": true, "gender": "female", "mos": 1.28, "en": "Hey! I'll suck that dick right.", "ru": "Эй! Я тебе отсосу как следует!"}, {"num": "076", "slug": "prol_inmate_hear_me", "part": "p100_3.mp3", "start": 40.813, "end": 44.429, "lora": true, "gender": "female", "mos": 1.28, "en": "I know you hear me!", "ru": "Ты же меня слышишь!"}, {"num": "077", "slug": "prol_inmate_green_beans", "part": "p100_3.mp3", "start": 45.029, "end": 54.275, "lora": false, "gender": "female", "mos": 1.86, "en": "Those green beans last night were a chemical weapon. Believe it.", "ru": "Вчерашняя стручковая фасоль просто химическое оружие."}, {"num": "078", "slug": "prol_inmate_read_book", "part": "p100_3.mp3", "start": 54.875, "end": 61.017, "lora": false, "gender": "female", "mos": 3.1, "en": "You're wasting your time, girl. Read something else.", "ru": "Подруга не трать время зря. Почитай что-нибудь."}, {"num": "079", "slug": "prol_lucia_cant_breathe_18", "part": "p100_3.mp3", "start": 61.617, "end": 69.725, "lora": true, "gender": "female", "mos": 1.81, "en": "Shit... shit! Can't fuckin' breathe!", "ru": "Сука! Сука! Мне не вздохнуть!"}, {"num": "080", "slug": "prol_lucia_my_eyes_18", "part": "p100_3.mp3", "start": 70.325, "end": 77.692, "lora": true, "gender": "female", "mos": 1.39, "en": "My eyes! Aah, my fucking eyes!", "ru": "Глаза! А-а мои ёбаные глаза!"}, {"num": "081", "slug": "prol_lucia_cant_see_short", "part": "p100_4.mp3", "start": 0.0, "end": 6.037, "lora": true, "gender": "female", "mos": 1.26, "en": "Argh, I can't see!", "ru": "А-а ничего не вижу!"}, {"num": "082", "slug": "prol_lucia_another_cop_18", "part": "p100_4.mp3", "start": 6.637, "end": 11.243, "lora": true, "gender": "female", "mos": 1.44, "en": "Another fuckin' one?", "ru": "Твою мать ещё один!"}, {"num": "083", "slug": "prol_lucia_everywhere", "part": "p100_4.mp3", "start": 11.843, "end": 16.612, "lora": true, "gender": "female", "mos": 2.03, "en": "You serious? They're everywhere.", "ru": "Серьёзно? Они повсюду!"}, {"num": "084", "slug": "prol_lucia_threaten_couple", "part": "p100_4.mp3", "start": 17.212, "end": 21.887, "lora": true, "gender": "female", "mos": 1.69, "en": "Do what I say, and we fuckin' good!", "ru": "Делай что говорю и всё будет хорошо!"}, {"num": "085", "slug": "prol_lucia_no_fucking_18", "part": "p100_4.mp3", "start": 22.487, "end": 30.716, "lora": true, "gender": "female", "mos": 2.0, "en": "Ay! No fucking around. You shut up, or I'll shut you the fuck up!", "ru": "Эй! Без фокусов блядь! Утихни или я сама тебя утихомирю!"}, {"num": "086", "slug": "prol_hostage_take_money", "part": "p100_4.mp3", "start": 31.316, "end": 35.486, "lora": true, "gender": "female", "mos": 1.32, "en": "Just- just take the money.", "ru": "Просто возьми деньги!"}, {"num": "087", "slug": "prol_hostage_stay_behind", "part": "p100_4.mp3", "start": 36.086, "end": 39.951, "lora": true, "gender": "male", "mos": 1.83, "en": "Stay behind me, baby, stay behind me.", "ru": "Держись за мной! Держись за мной!"}, {"num": "088", "slug": "prol_inmate_arrest_other_18", "part": "p100_4.mp3", "start": 40.551, "end": 45.548, "lora": true, "gender": "female", "mos": 1.5, "en": "I said it was that other bitch, okay?", "ru": "Я же говорю это всё другая сука!"}, {"num": "089", "slug": "prol_inmate_arrest_pig_18", "part": "p100_4.mp3", "start": 46.148, "end": 53.561, "lora": true, "gender": "female", "mos": 2.08, "en": "Goddamnit. This is ridiculous. Fucking pig.", "ru": "Твою мать! Бред какой! Сраные копы!"}, {"num": "090", "slug": "prol_inmate_arrest_getoff_18", "part": "p100_4.mp3", "start": 54.161, "end": 60.858, "lora": true, "gender": "female", "mos": 1.91, "en": "Come on, get off me! It was that bitch!", "ru": "Слышь отцепись! Это всё та сука!"}, {"num": "091", "slug": "prol_lucia_caminos_here", "part": "p100_5.mp3", "start": 0.0, "end": 5.275, "lora": false, "gender": "female", "mos": 2.36, "en": "Okay. Lucia Caminos here.", "ru": "Хорошо. Лусия Каминос здесь."}, {"num": "092", "slug": "prol_stef_makes_two", "part": "p100_5.mp3", "start": 5.875, "end": 10.148, "lora": false, "gender": "female", "mos": 3.22, "en": "That makes two of us.", "ru": "Согласна. Я тоже не ждала."}, {"num": "093", "slug": "prol_lucia_dodge_cops", "part": "p100_5.mp3", "start": 10.748, "end": 14.2, "lora": false, "gender": "female", "mos": 3.78, "en": "Yeah, I had to dodge 'em.", "ru": "Приходилось петлять."}, {"num": "094", "slug": "prol_inmate_yolanda_time", "part": "p100_5.mp3", "start": 14.8, "end": 20.45, "lora": false, "gender": "female", "mos": 2.75, "en": "Ten minutes after the last time you asked.", "ru": "Десять минут с тех пор как ты спросила в прошлый раз."}, {"num": "095", "slug": "story_jason_dad_ask", "part": "p100_5.mp3", "start": 21.05, "end": 27.997, "lora": false, "gender": "male", "mos": 2.32, "en": "Yeah, he was a piece of shit, Lucia.", "ru": "Да он был кусок дерьма Лусия."}, {"num": "096", "slug": "story_lucia_dad_react", "part": "p100_5.mp3", "start": 28.597, "end": 33.908, "lora": false, "gender": "female", "mos": 3.92, "en": "Wait, you really never talked to him again?", "ru": "Погоди ты правда больше с ним не общался?"}, {"num": "097", "slug": "story_jason_donnie_deal", "part": "p100_5.mp3", "start": 34.508, "end": 39.351, "lora": false, "gender": "male", "mos": 2.88, "en": "Donnie thought it was a clean score.", "ru": "Донни думал что это чистое дело."}, {"num": "098", "slug": "story_lucia_clean_score", "part": "p100_5.mp3", "start": 39.951, "end": 43.976, "lora": false, "gender": "female", "mos": 2.92, "en": "You never told me you felt that way.", "ru": "Ты никогда мне этого не говорил."}, {"num": "099", "slug": "story_jason_trust_me", "part": "p100_5.mp3", "start": 44.576, "end": 48.381, "lora": false, "gender": "male", "mos": 2.24, "en": "I'm serious Lu. I mean every word.", "ru": "Я серьёзно! Я не шучу ни на секунду."}, {"num": "100", "slug": "story_lucia_rob_bank_2_18", "part": "p100_5.mp3", "start": 48.981, "end": 55.165, "lora": true, "gender": "female", "mos": 1.39, "en": "Всем лежать! Никому не двигаться блядь!", "ru": "Всем лежать! Никому не двигаться блядь!"}];
+let curIdx = -1;
+let curPart = "";
+let curFilter = "all";
+const aud = document.getElementById("aud");
+const nowEl = document.getElementById("nowPlaying");
+const listEl = document.getElementById("list");
+
+function filtered() {
+  if (curFilter === "prol") return TRACKS.filter(t => +t.num <= 78);
+  if (curFilter === "lora") return TRACKS.filter(t => t.lora);
+  if (curFilter === "story") return TRACKS.filter(t => +t.num >= 95);
+  return TRACKS;
+}
+
+function render() {
+  const items = filtered();
+  listEl.innerHTML = items.map(t => {
+    const isAct = curIdx >= 0 && TRACKS[curIdx].num === t.num;
+    const bCls = t.lora ? "b-lora" : "b-base";
+    const bTxt = t.lora ? "LoRA 400" : "BASE";
+    const gTxt = t.gender === "female" ? "Ж" : "М";
+    return `<div class="card ${isAct ? "active" : ""}" data-num="${t.num}">
+      <div class="row1">
+        <div class="title">${t.num}. ${t.slug}</div>
+        <span class="badge ${bCls}">${bTxt} · ${gTxt} · MOS ${t.mos}</span>
+      </div>
+      <div class="en">EN: ${t.en}</div>
+      <div class="ru">RU: ${t.ru}</div>
+    </div>`;
+  }).join("");
+  document.querySelectorAll(".card").forEach(el => {
+    el.onclick = () => playByNum(el.dataset.num);
+  });
+}
+
+function playByIdx(idx) {
+  if (idx < 0 || idx >= TRACKS.length) return;
+  curIdx = idx;
+  const t = TRACKS[idx];
+  nowEl.textContent = `${t.num}/100 · ${t.slug} — ${t.ru}`;
+  render();
+  const activeCard = document.querySelector(".card.active");
+  if (activeCard) activeCard.scrollIntoView({behavior:"smooth", block:"nearest"});
+
+  const seekAndPlay = () => {
+    aud.currentTime = t.start;
+    aud.play().catch(()=>{});
+  };
+  if (curPart !== t.part) {
+    curPart = t.part;
+    aud.src = t.part;
+    aud.addEventListener("loadedmetadata", seekAndPlay, {once: true});
+    aud.load();
+  } else {
+    seekAndPlay();
+  }
+}
+
+function playByNum(num) {
+  const idx = TRACKS.findIndex(t => t.num === num);
+  if (idx >= 0) playByIdx(idx);
+}
+
+aud.addEventListener("timeupdate", () => {
+  if (curIdx < 0) return;
+  const ct = aud.currentTime;
+  const t = TRACKS[curIdx];
+  if (curPart === t.part && ct >= t.end + 0.15) {
+    const items = filtered();
+    const pos = items.findIndex(x => x.num === t.num);
+    if (pos >= 0 && pos + 1 < items.length) {
+      const nxt = items[pos + 1];
+      if (nxt.part === curPart && Math.abs(nxt.start - (t.end + 0.6)) < 0.2) {
+        curIdx = TRACKS.findIndex(x => x.num === nxt.num);
+        nowEl.textContent = `${nxt.num}/100 · ${nxt.slug} — ${nxt.ru}`;
+        render();
+      } else {
+        playByNum(nxt.num);
+      }
+    } else {
+      aud.pause();
+    }
+  }
+});
+
+aud.addEventListener("ended", () => {
+  if (curIdx < 0) return;
+  const items = filtered();
+  const pos = items.findIndex(x => x.num === TRACKS[curIdx].num);
+  if (pos >= 0 && pos + 1 < items.length) playByNum(items[pos + 1].num);
+});
+
+document.getElementById("playAllBtn").onclick = () => {
+  const items = filtered();
+  if (items.length) playByNum(items[0].num);
+};
+document.getElementById("prevBtn").onclick = () => playByIdx(Math.max(0, curIdx - 1));
+document.getElementById("nextBtn").onclick = () => playByIdx(Math.min(TRACKS.length - 1, curIdx + 1));
+
+document.querySelectorAll(".chip").forEach(c => {
+  c.onclick = () => {
+    document.querySelectorAll(".chip").forEach(x => x.classList.remove("active"));
+    c.classList.add("active");
+    curFilter = c.dataset.f;
+    render();
+  };
+});
+
+render();
+</script>
+</body>
+</html>
