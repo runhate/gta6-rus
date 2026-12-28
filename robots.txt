@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /p50.html
+Disallow: /p100.html
 Sitemap: https://coolspace-dub.ru/sitemap.xml
