@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Скачать русскую озвучку GTA 6 (ГТА 6) на ПК — полная нейроозвучка | Coolspace</title>
-  <meta name="description" content="Скачать полную русскую нейроозвучку GTA 6 (ГТА 6) v1.6.3 All-in-One для VODKA и LMB 0.8.1: сюжет, прохожие, полиция, всё радио 18+, подкасты, ТВ и рилсы. Бесплатное демо и онлайн-установщик без VPN.">
+  <title>Скачать русскую озвучку GTA 6 на ПК — демо | Coolspace</title>
+  <meta name="description" content="Русская озвучка GTA 6 от автора Coolspace для VODKA и LMB 0.8.1: сюжет, прохожие, полиция, радио 18+, ТВ и подкасты. 11 модулей, установщик без VPN. Бесплатная демоверсия.">
   <meta name="keywords" content="русская озвучка gta 6, русская озвучка gta vi, скачать озвучку gta 6, нейроозвучка gta 6, озвучка сюжета gta 6, озвучка радио gta 6, озвучка тв gta 6, coolspace boosty">
   <meta name="yandex-verification" content="1977c54c19038617" />
   <meta name="google-site-verification" content="xWA_7XsC5mfXgg9u_boC1wLf2_S6_2QQU74iq5GSL6Y" />
@@ -502,9 +502,29 @@
       <a href="https://dzen.ru/coolspace" target="_blank" rel="noopener">Дзен</a>
       <a href="https://cdn.coolspace-dub.ru/claim" target="_blank" rel="noopener">Узнать свой код</a>
       <a href="/ustanovka-gta-6/">Гайд по установке</a>
+      <a href="/radiostancii-gta-6/">Каталог радио GTA 6</a>
     </div>
   </div>
 </footer>
+
+<script>
+// Yandex.Metrika goals tracking
+(function(){
+  const reach = (goal, params) => { try { if (typeof ym === 'function') ym(115419963, 'reachGoal', goal, params || {}); } catch(e){} };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a) return;
+    const h = a.href;
+    if (h.includes('lava.top')) reach('lava_click', {url: h});
+    else if (h.includes('ff635d4f-4b8e-415b-8f31-1cd33275bf24')) reach('demo_download', {url: h});
+    else if (h.includes('boosty.to')) reach('boosty_click', {url: h});
+    else if (h.endsWith('.exe')) reach('installer_download', {url: h});
+  });
+  document.querySelectorAll('audio').forEach(el => {
+    el.addEventListener('play', () => reach('audio_play', {src: el.getAttribute('src') || ''}), {once: true});
+  });
+})();
+</script>
 
 <script>
 document.getElementById('supForm').addEventListener('submit', async (e) => {
