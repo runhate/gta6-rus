@@ -292,7 +292,7 @@
       <a href="#faq">Частые вопросы</a>
       <a href="#support">Поддержка</a>
     </nav>
-    <a href="https://app.lava.top/products/35065846-7adc-4262-815b-0cd3b956de13" target="_blank" rel="noopener" class="nav-cta">Купить по СБП</a>
+    <a href="https://cdn.coolspace-dub.ru/buy" target="_blank" rel="noopener" class="nav-cta">Купить по СБП</a>
   </div>
 </header>
 
@@ -305,7 +305,7 @@
       Сюжет, прохожие, полицейское радио, всё радио 18+, подкасты, ТВ и рилсы в телефоне — в одном лёгком установщике без VPN.
     </p>
     <div class="cta-row">
-      <a href="https://app.lava.top/products/35065846-7adc-4262-815b-0cd3b956de13" target="_blank" rel="noopener" class="btn btn-primary">
+      <a href="https://cdn.coolspace-dub.ru/buy" target="_blank" rel="noopener" class="btn btn-primary">
         Оплатить по СБП / РФ (Lava.top)
       </a>
       <a href="https://boosty.to/coolspace" target="_blank" rel="noopener" class="btn btn-boosty">
@@ -334,7 +334,7 @@
       <div class="step-card">
         <div class="step-num">1</div>
         <h3>Оплати удобным способом</h3>
-        <p>Оплати на <a href="https://app.lava.top/products/35065846-7adc-4262-815b-0cd3b956de13" target="_blank" rel="noopener">Lava.top (СБП / карты РФ)</a> или через <a href="https://boosty.to/coolspace" target="_blank" rel="noopener">Boosty</a> (подписка или разовая покупка поста). Если уже покупал на Boosty раньше — доступ уже активен!</p>
+        <p>Оплати на <a href="https://cdn.coolspace-dub.ru/buy" target="_blank" rel="noopener">Lava.top (СБП / карты РФ)</a> или через <a href="https://boosty.to/coolspace" target="_blank" rel="noopener">Boosty</a> (подписка или разовая покупка поста). Если уже покупал на Boosty раньше — доступ уже активен!</p>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
@@ -514,7 +514,7 @@
   <div class="wrap foot-in">
     <div>© 2026 Coolspace • Авторская русская озвучка GTA VI</div>
     <div class="foot-links">
-      <a href="https://app.lava.top/products/35065846-7adc-4262-815b-0cd3b956de13" target="_blank" rel="noopener">Lava.top (СБП)</a>
+      <a href="https://cdn.coolspace-dub.ru/buy" target="_blank" rel="noopener">Lava.top (СБП)</a>
       <a href="https://boosty.to/coolspace" target="_blank" rel="noopener">Boosty</a>
       <a href="https://dzen.ru/coolspace" target="_blank" rel="noopener">Дзен</a>
       <a href="https://cdn.coolspace-dub.ru/claim" target="_blank" rel="noopener">Узнать свой код</a>
@@ -532,7 +532,7 @@
     const a = e.target.closest('a[href]');
     if (!a) return;
     const h = a.href;
-    if (h.includes('lava.top')) reach('lava_click', {url: h});
+    if (h.includes('lava.top') || h.includes('cdn.coolspace-dub.ru/buy')) reach('lava_click', {url: h});
     else if (h.includes('ff635d4f-4b8e-415b-8f31-1cd33275bf24')) reach('demo_download', {url: h});
     else if (h.includes('boosty.to')) reach('boosty_click', {url: h});
     else if (h.endsWith('.exe')) reach('installer_download', {url: h});
